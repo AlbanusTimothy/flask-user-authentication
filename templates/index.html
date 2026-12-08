@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+
+    {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="{{ url_for('login') }}" id="auth-form" method="post">
+        <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+
+        <input type="password" name="password" placeholder="Password" autocomplete="off" required>
+
+        <input type="submit" value="Login" onclick="setFormAction('login')">
+
+        <input type="button" value="Register" onclick="setFormAction('register')">
+    </form>
+</div>
+
+<script>
+    function setFormAction(action) {
+        var form = document.getElementById('auth-form');
+
+        if (action === 'login') {
+            form.action = "{{ url_for('login') }}";
+            form.method = "post";
+            form.submit();
+
+        } else if (action === 'register') {
+            form.action = "{{ url_for('register') }}";
+            form.method = "post";
+            form.submit();
+        }
+    }
+</script>
+{% endblock %}
